@@ -42,7 +42,7 @@ pub fn run_shell_command(line: &str) -> String {
     let tokens = match tokenize(line) {
         Ok(t) => t,
         Err(e) => {
-            return format!("{\"ok\":false,\"error\":\"{}\"}", escape_json(&e));
+            return format!("{{\"ok\":false,\"error\":\"{}\"}}", escape_json(&e));
         }
     };
     let pipeline = match parse_pipeline(line) {
@@ -52,7 +52,7 @@ pub fn run_shell_command(line: &str) -> String {
                 .to_string();
         }
         Err(e) => {
-            return format!("{\"ok\":false,\"error\":\"{}\"}", escape_json(&e));
+            return format!("{{\"ok\":false,\"error\":\"{}\"}}", escape_json(&e));
         }
     };
 
@@ -213,7 +213,7 @@ pub fn run_shell_command(line: &str) -> String {
     report.push_str(&ast_lines.join("\n"));
 
     format!(
-        "{\"ok\":true,\"tokens\":{},\"stages\":{},\"output\":\"{}\"}",
+        "{{\"ok\":true,\"tokens\":{},\"stages\":{},\"output\":\"{}\"}}",
         tokens.len(),
         pipeline.commands.len(),
         escape_json(&report)
