@@ -32,10 +32,7 @@ fn default_vfs() -> BTreeMap<String, String> {
         "/home/demo/readme.md".to_string(),
         "# cli-shell sandbox\nSupports pipelines (|) and redirections (<, >, >>).\n".to_string(),
     );
-    fs.insert(
-        "/etc/hostname".to_string(),
-        "jmjlabs-wasm\n".to_string(),
-    );
+    fs.insert("/etc/hostname".to_string(), "jmjlabs-wasm\n".to_string());
     fs
 }
 
@@ -51,7 +48,8 @@ pub fn run_shell_command(line: &str) -> String {
     let pipeline = match parse_pipeline(line) {
         Ok(Some(p)) => p,
         Ok(None) => {
-            return "{\"ok\":true,\"tokens\":0,\"stages\":0,\"ast\":\"\",\"output\":\"\"}".to_string();
+            return "{\"ok\":true,\"tokens\":0,\"stages\":0,\"ast\":\"\",\"output\":\"\"}"
+                .to_string();
         }
         Err(e) => {
             return format!("{\"ok\":false,\"error\":\"{}\"}", escape_json(&e));
@@ -84,7 +82,14 @@ pub fn run_shell_command(line: &str) -> String {
             "ls" => {
                 let mut entries: Vec<&String> = vfs.keys().collect();
                 entries.sort();
-                format!("{}\n", entries.iter().map(|s| s.as_str()).collect::<Vec<_>>().join("\n"))
+                format!(
+                    "{}\n",
+                    entries
+                        .iter()
+                        .map(|s| s.as_str())
+                        .collect::<Vec<_>>()
+                        .join("\n")
+                )
             }
             "cat" => {
                 if cmd.args.is_empty() {
@@ -144,7 +149,11 @@ pub fn run_shell_command(line: &str) -> String {
                 format!("{l} {w} {b}\n")
             }
             "head" => {
-                let n = cmd.args.first().and_then(|s| s.parse::<usize>().ok()).unwrap_or(5);
+                let n = cmd
+                    .args
+                    .first()
+                    .and_then(|s| s.parse::<usize>().ok())
+                    .unwrap_or(5);
                 let taken: Vec<&str> = stdin_buf.lines().take(n).collect();
                 if taken.is_empty() {
                     String::new()
@@ -152,13 +161,20 @@ pub fn run_shell_command(line: &str) -> String {
                     format!("{}\n", taken.join("\n"))
                 }
             }
-            "history" => "   1  ls\n   2  cat notes.txt | sort | uniq\n   3  echo \"hello | world\"\n".to_string(),
+            "history" => {
+                "   1  ls\n   2  cat notes.txt | sort | uniq\n   3  echo \"hello | world\"\n"
+                    .to_string()
+            }
             "cd" => {
                 let target = cmd.args.first().map(|s| s.as_str()).unwrap_or("/home/demo");
                 format!("[simulated] cwd -> {target}\n")
             }
             "exit" => {
-                let code = cmd.args.first().and_then(|s| s.parse::<i32>().ok()).unwrap_or(0);
+                let code = cmd
+                    .args
+                    .first()
+                    .and_then(|s| s.parse::<i32>().ok())
+                    .unwrap_or(0);
                 format!("[simulated] exit({code})\n")
             }
             other => format!("[simulated] exec {other} {}\n", cmd.args.join(" ")),
@@ -175,7 +191,10 @@ pub fn run_shell_command(line: &str) -> String {
             } else {
                 vfs.insert(resolved.clone(), out.clone());
             }
-            trace.push(format!("redirected {} -> {resolved}", if *append { ">>" } else { ">" }));
+            trace.push(format!(
+                "redirected {} -> {resolved}",
+                if *append { ">>" } else { ">" }
+            ));
             stdin_buf.clear();
         } else {
             stdin_buf = out;

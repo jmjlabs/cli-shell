@@ -5,7 +5,11 @@ use clap::Parser;
 use cli_shell::{ExecOutcome, execute_pipeline, parse_pipeline};
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-shell", version, about = "Interactive POSIX-style command-line shell")]
+#[command(
+    name = "cli-shell",
+    version,
+    about = "Interactive POSIX-style command-line shell"
+)]
 struct Cli {
     /// Execute a single command string and exit
     #[arg(short = 'c', long = "command")]

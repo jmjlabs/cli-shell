@@ -221,7 +221,10 @@ pub fn execute_pipeline(pipeline: &Pipeline, history: &[String]) -> io::Result<E
 
         if let Some((out_path, append)) = &cmd.stdout_file {
             let file = if *append {
-                OpenOptions::new().create(true).append(true).open(out_path)?
+                OpenOptions::new()
+                    .create(true)
+                    .append(true)
+                    .open(out_path)?
             } else {
                 File::create(out_path)?
             };
@@ -252,14 +255,30 @@ mod tests {
     #[test]
     fn tokenizes_quotes_and_operators() {
         let tokens = tokenize(r#"echo "hello | world" | grep 'world' >> out.txt"#).unwrap();
-        assert_eq!(tokens, vec!["echo", "hello | world", "|", "grep", "world", ">>", "out.txt"]);
+        assert_eq!(
+            tokens,
+            vec![
+                "echo",
+                "hello | world",
+                "|",
+                "grep",
+                "world",
+                ">>",
+                "out.txt"
+            ]
+        );
     }
 
     #[test]
     fn parses_pipeline_with_redirections() {
-        let pipe = parse_pipeline("cat < in.txt | sort | uniq > out.txt").unwrap().unwrap();
+        let pipe = parse_pipeline("cat < in.txt | sort | uniq > out.txt")
+            .unwrap()
+            .unwrap();
         assert_eq!(pipe.commands.len(), 3);
         assert_eq!(pipe.commands[0].stdin_file.as_deref(), Some("in.txt"));
-        assert_eq!(pipe.commands[2].stdout_file, Some(("out.txt".to_string(), false)));
+        assert_eq!(
+            pipe.commands[2].stdout_file,
+            Some(("out.txt".to_string(), false))
+        );
     }
 }
