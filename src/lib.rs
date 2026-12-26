@@ -4,6 +4,9 @@ use std::io::{self, Write};
 use std::path::Path;
 use std::process::{Command, Stdio};
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SimpleCommand {
     pub program: String,

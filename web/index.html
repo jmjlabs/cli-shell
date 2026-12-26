@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cli-shell — Pipeline Tokenizer & Simulated Shell | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // CLI Utilities (Rust + WebAssembly Sandbox)</div>
+      <h1>cli-shell</h1>
+      <p class="subtitle">Tokenizes quotes, escapes, pipes (<code>|</code>), and redirections (<code>&lt;</code>, <code>&gt;</code>, <code>&gt;&gt;</code>) with <code>cli-shell</code>'s real parser and executes them against an in-memory VFS.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Rust WASM Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title"><span>Command Line</span><span>Virtual FS Sandbox</span></div>
+      <div class="preset-bar">
+        <button type="button" data-cmd="cat notes.txt | sort | uniq">cat | sort | uniq</button>
+        <button type="button" data-cmd="cat notes.txt | grep alpha | wc">grep | wc</button>
+        <button type="button" data-cmd="echo &quot;hello | world&quot; > out.txt">quote + redirect</button>
+        <button type="button" data-cmd="ls">ls</button>
+      </div>
+      <div class="field-group">
+        <label for="cmdInput">Shell Command</label>
+        <input id="cmdInput" type="text" value="cat notes.txt | sort | uniq" />
+      </div>
+      <button id="runBtn" type="button" class="btn-primary">Parse &amp; Execute</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>Output &amp; Parsed AST</span><span id="stageBadge">0 stages</span></div>
+      <div id="terminalOut" class="terminal-box">Waiting for Rust WASM runtime...</div>
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-label">Tokens</div><div id="mTok" class="metric-val">0</div></div>
+        <div class="metric-card"><div class="metric-label">Pipeline Stages</div><div id="mStages" class="metric-val">0</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/cli-shell">github.com/jmjlabs/cli-shell</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
